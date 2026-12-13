@@ -1,0 +1,266 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    /* Background */
+    background:
+        radial-gradient(circle at top left, #3b82f6 0%, transparent 30%),
+        radial-gradient(circle at bottom right, #8b5cf6 0%, transparent 30%),
+        #0f172a;
+
+    perspective: 1200px;
+}
+
+/* Main Card */
+.profile-card {
+    position: relative;
+
+    width: 370px;
+    min-height: 450px;
+
+    padding: 5px;
+
+    border-radius: 28px;
+
+    background: linear-gradient(
+        135deg,
+        #60a5fa,
+        #2563eb,
+        #7c3aed
+    );
+
+    box-shadow:
+        0 25px 50px rgba(0, 0, 0, 0.45),
+        0 0 35px rgba(59, 130, 246, 0.35);
+
+    transform-style: preserve-3d;
+
+    transition: 
+        transform 0.5s ease,
+        box-shadow 0.5s ease;
+
+    animation: cardFloat 4s ease-in-out infinite;
+}
+
+/* Hover 3D Effect */
+.profile-card:hover {
+    transform:
+        rotateX(8deg)
+        rotateY(-8deg)
+        translateY(-15px)
+        scale(1.02);
+
+    box-shadow:
+        25px 35px 70px rgba(0, 0, 0, 0.55),
+        0 0 60px rgba(59, 130, 246, 0.55);
+}
+
+/* Card Inner Section */
+.card-content {
+    width: 100%;
+    min-height: 440px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 30px;
+
+    border-radius: 24px;
+
+    background: rgba(255, 255, 255, 0.95);
+
+    backdrop-filter: blur(15px);
+
+    transform: translateZ(25px);
+}
+
+/* Profile Image Container */
+.image {
+    position: relative;
+
+    height: 155px;
+    width: 155px;
+
+    border-radius: 50%;
+
+    padding: 5px;
+
+    margin-bottom: 20px;
+
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #7c3aed,
+        #06b6d4
+    );
+
+    box-shadow:
+        0 10px 25px rgba(37, 99, 235, 0.4);
+
+    transform: translateZ(35px);
+
+    transition: transform 0.4s ease;
+}
+
+.profile-card:hover .image {
+    transform:
+        translateZ(60px)
+        rotateZ(3deg);
+}
+
+/* Profile Image */
+.image .profile-img {
+    height: 100%;
+    width: 100%;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+
+    border: 5px solid white;
+
+    display: block;
+}
+
+/* Text */
+.profile-card .text-data {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    color: #1e293b;
+
+    transform: translateZ(40px);
+}
+
+/* Name */
+.text-data .name {
+    font-size: 28px;
+    font-weight: 700;
+
+    margin-bottom: 4px;
+
+    background: linear-gradient(
+        90deg,
+        #2563eb,
+        #7c3aed
+    );
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Designation */
+.text-data .job {
+    font-size: 16px;
+    font-weight: 400;
+
+    color: #64748b;
+
+    letter-spacing: 0.5px;
+}
+
+/* Social Button Container */
+.social-buttons {
+    margin-top: 28px;
+
+    transform: translateZ(45px);
+}
+
+/* LinkedIn Button */
+.linkedin {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    padding: 12px 24px;
+
+    text-decoration: none;
+
+    color: white;
+
+    background: #0a66c2;
+
+    border-radius: 30px;
+
+    font-size: 15px;
+    font-weight: 500;
+
+    box-shadow:
+        0 8px 20px rgba(10, 102, 194, 0.35);
+
+    transition: 
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+}
+
+/* LinkedIn Icon */
+.linkedin i {
+    font-size: 22px;
+}
+
+/* Button Hover */
+.linkedin:hover {
+    background: #084f96;
+
+    transform:
+        translateY(-4px)
+        scale(1.04);
+
+    box-shadow:
+        0 12px 25px rgba(10, 102, 194, 0.45);
+}
+
+/* Floating Animation */
+@keyframes cardFloat {
+
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+
+    .profile-card {
+        width: 90%;
+        max-width: 350px;
+    }
+
+    .card-content {
+        padding: 25px;
+    }
+
+    .image {
+        width: 135px;
+        height: 135px;
+    }
+
+    .text-data .name {
+        font-size: 24px;
+    }
+}
